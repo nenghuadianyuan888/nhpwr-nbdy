@@ -45,13 +45,20 @@ nbdy-site/
 - [x] SEO/AI/GEO 索引：sitemap(hreflang)、robots 放行 AI/爬虫、llms.txt、RSS feed、Product/Article JSON-LD。
 - [x] 每日发文器：`NH_DAILY=1` 时新增 `NH_DAILY_N` 篇，归档去重，新 URL 写 `new-urls-*.txt`；文本字段不留联系方式；缺图用实拍兜底，无破图断链。
 - [x] 干净重建验证通过：123 中文页 + 123 英文页，引用图片 0 缺失。
-- [x] 已推送仓库 `nenghuadianyuan888/nhpwr-nbdy`（main，363 文件）；Pages 来源已设为 GitHub Actions，自定义域名 `nbdy.nhpwr.com` 已保存；deploy 工作流运行成功，产物 3.06 MB。
+- [x] 已推送仓库 `nenghuadianyuan888/nhpwr-nbdy`（main）；Pages 来源 GitHub Actions，自定义域名 `nbdy.nhpwr.com`；deploy 工作流运行成功。
+- [x] **DNS**：西部数码 `nhpwr.com` 已加子域 `nbdy` CNAME → `nenghuadianyuan888.github.io`（TTL 600）；GitHub Pages DNS 校验成功。
+- [x] **HTTPS**：Enforce HTTPS 已开启；`http://nbdy.nhpwr.com/` 301 跳转 `https://`；首页 /en /products /news /contact /sitemap /llms.txt 均 200。
+- [x] **Google Search Console**：域名级资源 `sc-domain:nhpwr.com` 覆盖全部子域；已提交 `https://nbdy.nhpwr.com/sitemap.xml`（状态待 Google 抓取后转成功）。
+- [x] **IndexNow**：已全量播种 246 URL（Bing / Yandex / Seznam / Naver），接口返回 200；每日新文由 `--only-new` 实时推送。
+- [x] **头条搜索站长平台**：`nbdy.nhpwr.com` 已作为 nhpwr.com 子站添加并自动验证通过；sitemap 已提交（等待抓取）。
 
 ## 待办（需本地登录辅助）
-1. **西部数码 DNS**：为子域 `nbdy` 加 CNAME 指向 `nenghuadianyuan888.github.io`（登录步骤切本地电脑，先停登录页等用户完成）。DNS 生效后回查自定义域 HTTPS 与证书。
-2. **搜索/AI 平台提交与验证**：IndexNow 自动；Google Search Console、百度站长、头条/360/搜狗/神马提交 sitemap 并完成站点验证；llms.txt 供 AI 检索。
-3. 百度未备案配额可能为 0；如需核对按站长平台实际返回为准。
-4. 旧 URL 形态 `/dlnb1/1213.html` → 新 `productshow-{id}.html` 的 301 映射是否保留，待定。
+1. **百度站长平台**：账号 nenghua888 下暂无已验证站点；需在站长后台添加 `nbdy.nhpwr.com` 并完成验证（HTML 文件 / meta / DNS 任选），再提交 sitemap。未备案域名主动推送配额可能为 0，以平台实际返回为准。
+2. **360 站长平台**（zhanzhang.so.com）：未登录，需用户登录后添加站点、验证并提交 sitemap。
+3. **神马站长平台**（zhanzhang.sm.cn）：未登录（含图形验证码），需用户登录后添加站点、验证并提交 sitemap。
+4. **搜狗站长平台**：`ziyuan.sogou.com` 当前网络 DNS 解析失败，待网络可达后再添加验证。
+5. **Bing Webmaster Tools**：IndexNow 已直推；如需报告/链接数据，可在该账号补充添加 `nbdy.nhpwr.com` 并验证。
+6. 旧 URL 形态 `/dlnb1/1213.html` → 新 `productshow-{id}.html` 的 301 映射是否保留，待定。
 
 ## 推送纪律
 - 本轮真实上传落库对象数为 0 时，不得向 IndexNow 等搜索引擎推送该站 URL。
