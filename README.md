@@ -51,6 +51,7 @@ nbdy-site/
 - [x] **Google Search Console**：域名级资源 `sc-domain:nhpwr.com` 覆盖全部子域；已提交 `https://nbdy.nhpwr.com/sitemap.xml`（状态待 Google 抓取后转成功）。
 - [x] **IndexNow**：已全量播种 246 URL（Bing / Yandex / Seznam / Naver），接口返回 200；每日新文由 `--only-new` 实时推送。
 - [x] **头条搜索站长平台**：`nbdy.nhpwr.com` 已作为 nhpwr.com 子站添加并自动验证通过；sitemap 已提交（等待抓取）。
+- [x] **发布兜底**：`deploy.yml` 除 push main 外，另挂每日 01:20 UTC（北京 09:20）定时重建发布，避免 Actions 内 GITHUB_TOKEN 提交不连锁触发导致新文不上线。
 
 ## 待办（需本地登录辅助）
 1. **百度站长平台**：账号 nenghua888 下暂无已验证站点；需在站长后台添加 `nbdy.nhpwr.com` 并完成验证（HTML 文件 / meta / DNS 任选），再提交 sitemap。未备案域名主动推送配额可能为 0，以平台实际返回为准。
