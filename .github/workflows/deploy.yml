@@ -3,6 +3,9 @@ name: Deploy static site to Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # 兜底：每日 01:20 UTC（北京 09:20）重建发布，避免 GITHUB_TOKEN 提交不连锁触发
+    - cron: "20 1 * * *"
   workflow_dispatch:
 
 permissions:
