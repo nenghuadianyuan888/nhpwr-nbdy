@@ -1,0 +1,58 @@
+name: Daily AI content generator (10 zh + 10 en per day)
+
+# 每天 UTC 01:10（北京时间 09:10）由仓库内生成器基于既有产品/话题种子：
+# 中文站与英文站各新增 10 篇文章，重写 sitemap / rss / llms.txt，
+# 仅把本次真实落库的新 URL 提交 IndexNow，再提交仓库触发 Pages 发布。
+on:
+  schedule:
+    - cron: "10 1 * * *"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "每语言文章数量（10–20）"
+        default: "10"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: pip install --quiet jinja2 pillow
+
+      - name: Generate daily articles and rebuild site
+        env:
+          NH_DAILY: "1"
+          NH_DAILY_N: ${{ github.event.inputs.count || '10' }}
+        run: |
+          export NH_TODAY=$(date -u +%F)
+          python3 generator/build.py
+          python3 generator/gen_seo.py
+
+      - name: Push new URLs to IndexNow
+        run: python3 scripts/indexnow.py --only-new || true
+
+      - name: Commit and push
+        run: |
+          git config user.name "nhpwr-bot"
+          git config user.email "bot@nhpwr.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; else
+            git commit -m "daily publish: $(date -u +%F)"
+            git push
+          fi

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深刻思考－通信电源供电模式简析 - 济南能华机电设备有限公司</title>
+<meta name="description" content="在研究通信电源的连续供电问题时，本人提出了“浮充电源”的概念，在此基础上提出了通信电源连续供电系统一般形式的流程图。我们之所以把通信电源连续供电系统一般形式的流程图视为电源模型，主要是因为这一流程图包括了电源技术的全部信息，另外它还有许多">
+<meta name="keywords" content="深刻思考－通信电源供电模式简析">
+<link rel="canonical" href="https://nbdy.nhpwr.com/newshow-8.html">
+<link rel="alternate" hreflang="zh-CN" href="https://nbdy.nhpwr.com/">
+<link rel="alternate" hreflang="en" href="https://nbdy.nhpwr.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://nbdy.nhpwr.com/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="深刻思考－通信电源供电模式简析 - 济南能华机电设备有限公司">
+<meta property="og:description" content="在研究通信电源的连续供电问题时，本人提出了“浮充电源”的概念，在此基础上提出了通信电源连续供电系统一般形式的流程图。我们之所以把通信电源连续供电系统一般形式的流程图视为电源模型，主要是因为这一流程图包括了电源技术的全部信息，另外它还有许多">
+<meta property="og:url" content="https://nbdy.nhpwr.com/newshow-8.html">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "济南能华机电设备有限公司", "alternateName": "Nenghua Power", "url": "https://nbdy.nhpwr.com/", "telephone": "0531-68684888", "email": "18766446695@163.com", "address": {"@type": "PostalAddress", "streetAddress": "济南市高新区联合财富广场1号楼1506", "addressLocality": "Jinan", "addressRegion": "Shandong", "addressCountry": "CN"}, "logo": "https://nbdy.nhpwr.com/assets/logo.svg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "深刻思考－通信电源供电模式简析", "datePublished": "2016-07-06", "description": "在研究通信电源的连续供电问题时，本人提出了“浮充电源”的概念，在此基础上提出了通信电源连续供电系统一般形式的流程图。我们之所以把通信电源连续供电系统一般形式的流程图视为电源模型，主要是因为这一流程图包括了电源技术的全部信息，另外它还有许多", "publisher": {"@type": "Organization", "name": "济南能华机电设备有限公司"}}</script>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span>济南能华机电设备有限公司 · 电力专用逆变电源 · 通信系统电源 · 高频开关电源模块 · DC/DC 变换电源</span>
+  <div class="tb-right"><span>服务热线：<a href="tel:0531-68684888">0531-68684888</a></span>
+  <span>手机 / 微信：18766446695</span><span>周一至周六 08:30–18:00</span></div>
+</div></div>
+<header class="header"><div class="wrap">
+  <a class="logo" href="/"><span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="#fff"/></svg></span>
+  <span><b>能华机电</b><small>NENGHUA POWER</small></span></a>
+  <ul class="nav">
+    <li><a href="/" >首页</a></li>
+    <li><a href="/products.html" >产品中心</a>
+      <div class="sub"><a href="/products.html#cat-comm">通信系统电源</a><a href="/products.html#cat-inv">逆变电源</a><a href="/products.html#cat-ups">电力专用UPS</a><a href="/products.html#cat-conv">DC/DC直流变换电源</a><a href="/products.html#cat-rect">高频开关电源模块</a></div></li>
+    <li><a href="/news.html" class="on">资讯中心</a></li>
+    <li><a href="/about.html" >关于我们</a></li>
+    <li><a href="/contact.html" >联系我们</a></li>
+  </ul>
+  <div class="hd-cta">
+    <a class="lang-sw" href="https://nbdy.nhpwr.com/en/" style="margin-right:12px;font-size:13px;font-weight:600;color:#5b6b7c;border:1px solid #d7e0ea;border-radius:16px;padding:4px 10px;white-space:nowrap">EN</a>
+    <div class="hd-tel"><span>服务热线</span><b>0531-68684888</b></div>
+    <a class="btn btn-pri" href="/contact.html">获取选型方案</a>
+  </div>
+</div></header>
+<div class="mnav" id="mnav">
+  <div class="mnav-h"><b>能华机电</b><button id="mnavClose" aria-label="close">✕</button></div>
+  <a href="/">首页</a><a href="/products.html">产品中心</a>
+  <a href="/news.html">资讯中心</a><a href="/about.html">关于我们</a>
+  <a href="/contact.html">联系我们</a>
+  <div class="mnav-tel">0531-68684888<br>18766446695</div>
+</div>
+
+<section class="banner"><div class="wrap">
+  <div class="crumb"><a href="/">首页</a><span>/</span><a href="/news.html">资讯中心</a><span>/</span>深刻思考－通信电源供电模式简析</div>
+  <h1>深刻思考－通信电源供电模式简析</h1><div class="b-meta"><span>更新日期</span><b>2016-07-06</b></div>
+</div></section>
+<section class="layout"><div class="prose">
+  <p class="lead">在研究通信电源的连续供电问题时，本人提出了“浮充电源”的概念，在此基础上提出了通信电源连续供电系统一般形式的流程图。我们之所以把通信电源连续供电系统一般形式的流程图视为电源模型，主要是因为这一流程图包括了电源技术的全部信息，另外它还有许多</p>
+  <div class="prose"><td bgcolor="#EEF7FE" class="p1" colspan="2">    <p>在研究通信电源的连续供电问题时，本人提出了“浮充电源”的概念，在此基础上提出了通信电源连续供电系统一般形式的流程图。我们之所以把通信电源连续供电系统一般形式的流程图视为电源模型，主要是因为这一流程图包括了电源技术的全部信息，另外它还有许多优点给我们许多启示。</p><p><img alt="" /images/3b5ab639af1f.jpg"/></p><p>连续供电系统的流程图</p><p>首先，我们可以看出这个流程图，它是一个理论上连续供电的流程图。有别于传统电源，任何时候都会有电，是我们电源技术追求的终极目标。</p><p>其次，它是由传统电源组成的，其中每一部分都是电源。比如：市电，发电机，蓄电池，电源屏，变换器，稳压器等。</p><p>第三，它包括了电源技术的全部信息，如果我们把它拆开分类则可以简单明了概括电源技术的全部内容。比如：发电机电源，化学电池电源，变换器电源，导引电源。</p><p>还有，我们之所以称其为电源模型，还是因为它具有一般意义。不仅仅用于通信领域，可以用于任何电源领域。</p><p>这就是本人提出电源模型的理由，由此我们可以对什么是电源技术和电源技术包括那些内容有进一步的理解。希望大家讨论，让我们对电源技术的真面目的认识，逐步清晰起来，早日结束盲人摸象的日子。</p></td></div>
+  
+</div>
+<aside class="aside"><div class="aside-card"><div class="ac-h">联系我们</div><div class="ac-b">
+  <div class="aside-tel">0531-68684888</div>
+  <p>手机 / 微信：18766446695<br>WhatsApp：+8618766446695<br>邮箱：18766446695@163.com</p>
+  <a class="btn btn-pri" href="/contact.html">获取选型方案</a>
+</div></div></aside></section>
+<footer class="footer"><div class="wrap">
+  <div class="cols">
+    <div class="f-brand"><a class="logo" href="/"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="#fff"/></svg></span><span><b>能华机电</b><small>NENGHUA POWER</small></span></a>
+      <p>济南能华机电设备有限公司<br>通信电源、逆变电源、UPS 不间断电源、直流变换器、高频开关电源模块与户外一体化机柜成套供应商。<br>地址：济南市高新区联合财富广场1号楼1506</p></div>
+    <div><h4>产品分类</h4><ul>
+      <li><a href="/products.html#cat-comm">通信系统电源</a></li><li><a href="/products.html#cat-inv">逆变电源</a></li><li><a href="/products.html#cat-ups">电力专用UPS</a></li><li><a href="/products.html#cat-conv">DC/DC直流变换电源</a></li><li><a href="/products.html#cat-rect">高频开关电源模块</a></li>
+    </ul></div>
+    <div><h4>快速入口</h4><ul>
+      <li><a href="/products.html">产品中心</a></li>
+      <li><a href="/news.html">资讯中心</a></li>
+      <li><a href="/about.html">关于我们</a></li>
+      <li><a href="/contact.html">联系我们</a></li>
+      <li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/llms.txt">AI Index (llms.txt)</a></li>
+    </ul></div>
+    <div><h4>联系我们</h4><ul class="f-contact">
+      <li><span>服务热线</span><a href="tel:0531-68684888">0531-68684888</a></li>
+      <li><span>手机 / 微信</span>18766446695</li>
+      <li><span>WhatsApp</span>+8618766446695</li>
+      <li><span>邮箱</span><a href="mailto:18766446695@163.com">18766446695@163.com</a></li>
+    </ul></div>
+  </div>
+  <div class="bottom"><span>© 2026 济南能华机电设备有限公司 · nbdy.nhpwr.com</span><span>济南市高新区联合财富广场1号楼1506</span></div>
+</div></footer>
+<div class="float-cs">
+  <div class="cs-panel off" id="csPanel">
+    <button class="cs-close" id="csClose" aria-label="close">✕</button>
+    <div class="cs-head"><b>扫码加微信</b><span>18766446695</span></div>
+    <div class="cs-body"><div class="qr"><img src="/assets/wechat-qr.jpg" alt="WeChat QR"></div>
+      <div class="qr" style="margin-top:10px"><img src="/assets/whatsapp-qr.jpg" alt="WhatsApp QR"></div>
+      <div class="qr-cap">扫码加微信</div>
+      <div class="cs-row"><span>服务热线</span><b>0531-68684888</b></div>
+      <div class="cs-row"><span>WhatsApp</span><b>+8618766446695</b></div>
+      <div class="cs-row"><span>邮箱</span><b>18766446695@163.com</b></div>
+      <div class="cs-tip">如需选型、报价或技术方案，欢迎通过电话、微信、WhatsApp 或邮件联系我们，工程师将在工作时间内尽快回复。</div>
+    </div>
+  </div>
+  <div class="cs-btns"><button class="cs-btn" id="csBtn" aria-label="contact">✆</button></div>
+</div>
+<script>
+(function(){var b=document.getElementById('csBtn'),p=document.getElementById('csPanel'),c=document.getElementById('csClose');
+b&&b.addEventListener('click',function(){p.classList.toggle('off')});c&&c.addEventListener('click',function(){p.classList.add('off')});
+var burger=document.getElementById('mnav'),close=document.getElementById('mnavClose');
+document.querySelectorAll('.burger').forEach(function(x){x.addEventListener('click',function(){burger.classList.add('on')})});
+close&&close.addEventListener('click',function(){burger.classList.remove('on')});})();
+</script>
+</body></html>
