@@ -10,9 +10,10 @@ HOST = "nbdy.nhpwr.com"
 
 def urls():
     out = []
-    for fn in os.listdir(ROOT):
+    site_dir = os.path.join(ROOT, "generator", "site")
+    for fn in os.listdir(site_dir):
         if fn.startswith("sitemap") and fn.endswith(".xml"):
-            out += re.findall(r"<loc>(.*?)</loc>", open(os.path.join(ROOT, fn), encoding="utf-8").read())
+            out += re.findall(r"<loc>(.*?)</loc>", open(os.path.join(site_dir, fn), encoding="utf-8").read())
     return [u for u in dict.fromkeys(out) if not u.endswith(".xml")]
 
 def main():

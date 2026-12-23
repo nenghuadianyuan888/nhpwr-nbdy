@@ -34,23 +34,24 @@ nbdy-site/
 │   ├── indexnow.py     # IndexNow 批量提交（Bing/Yandex/Seznam/Naver），--only-new 只推新 URL
 │   └── baidu_push.py   # 百度站长主动推送（需 BAIDU_TOKEN）
 └── .github/workflows/
-    ├── deploy.yml      # push main → 构建 → Pages 部署（cname nbdy.nhpwr.com）
+    ├── deploy.yml      # push main → 构建 → Pages 部署（artifact 路径 generator/site；自定义域名在 Pages 设置与产物 CNAME 中）
     └── daily-publish.yml # 定时生成 10 篇/天 → 提交 → 发布 → IndexNow
 ```
 
-## 已完成（本地构建侧）
+## 已完成
 - [x] 源站抓取与解析：产品 89、新闻 17；五类（通信 15 / 逆变 56 / UPS 3 / DC-DC 11 / 高频开关 4）。
 - [x] 中文根目录 + `/en` 英文镜像；响应式手机端适配；悬浮客服面板默认收起。
 - [x] 公司信息、双二维码（微信 / WhatsApp）、IndexNow key 全站对齐 nbdy。
 - [x] SEO/AI/GEO 索引：sitemap(hreflang)、robots 放行 AI/爬虫、llms.txt、RSS feed、Product/Article JSON-LD。
 - [x] 每日发文器：`NH_DAILY=1` 时新增 `NH_DAILY_N` 篇，归档去重，新 URL 写 `new-urls-*.txt`；文本字段不留联系方式；缺图用实拍兜底，无破图断链。
 - [x] 干净重建验证通过：123 中文页 + 123 英文页，引用图片 0 缺失。
+- [x] 已推送仓库 `nenghuadianyuan888/nhpwr-nbdy`（main，363 文件）；Pages 来源已设为 GitHub Actions，自定义域名 `nbdy.nhpwr.com` 已保存；deploy 工作流运行成功，产物 3.06 MB。
 
 ## 待办（需本地登录辅助）
-1. **建仓推送**：仓库 `nenghuadianyuan888/nhpwr-nbdy` 已创建；推送源码与产物，开启 GitHub Pages（artifact 路径 `generator/site`，CNAME `nbdy.nhpwr.com`）。
-2. **西部数码 DNS**：为子域 `nbdy` 加 CNAME 指向 Pages 域名（登录步骤切本地电脑，先停登录页等用户完成）。
-3. **搜索/AI 平台提交与验证**：IndexNow 自动；Google Search Console、百度站长、头条/360/搜狗/神马提交 sitemap 并完成站点验证；llms.txt 供 AI 检索。
-4. 百度未备案配额可能为 0；如需核对按站长平台实际返回为准。
+1. **西部数码 DNS**：为子域 `nbdy` 加 CNAME 指向 `nenghuadianyuan888.github.io`（登录步骤切本地电脑，先停登录页等用户完成）。DNS 生效后回查自定义域 HTTPS 与证书。
+2. **搜索/AI 平台提交与验证**：IndexNow 自动；Google Search Console、百度站长、头条/360/搜狗/神马提交 sitemap 并完成站点验证；llms.txt 供 AI 检索。
+3. 百度未备案配额可能为 0；如需核对按站长平台实际返回为准。
+4. 旧 URL 形态 `/dlnb1/1213.html` → 新 `productshow-{id}.html` 的 301 映射是否保留，待定。
 
 ## 推送纪律
 - 本轮真实上传落库对象数为 0 时，不得向 IndexNow 等搜索引擎推送该站 URL。
